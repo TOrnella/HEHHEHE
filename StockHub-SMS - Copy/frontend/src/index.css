@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-cream text-ink font-sans;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-rust text-white px-6 py-2.5 rounded-lg font-medium
+      hover:bg-ember active:scale-[0.98]
+      transition-all duration-200 ease-in-out
+      disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-white text-graphite px-6 py-2.5 rounded-lg font-medium
+      border border-graphite/20
+      hover:bg-peach/30 active:scale-[0.98]
+      transition-all duration-200 ease-in-out;
+  }
+
+  .btn-danger {
+    @apply bg-red-600 text-white px-6 py-2.5 rounded-lg font-medium
+      hover:bg-red-700 active:scale-[0.98]
+      transition-all duration-200 ease-in-out;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-2.5 rounded-lg border border-gray-300
+      focus:border-rust focus:ring-2 focus:ring-rustLight
+      outline-none transition-all duration-200
+      placeholder:text-gray-400;
+  }
+
+  .card {
+    @apply bg-white rounded-xl shadow-sm border border-gray-100 p-6;
+  }
+
+  .page-title {
+    @apply text-2xl font-bold text-ink;
+  }
+
+  .section-label {
+    @apply text-sm font-medium text-graphite/70 uppercase tracking-wider;
+  }
+}

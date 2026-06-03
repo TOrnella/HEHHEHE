@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>StockHub SMS - Assessor Presentation</title>
+  <style>
+    :root {
+      --ink: #151515;
+      --graphite: #3a3633;
+      --rust: #b85c3a;
+      --ember: #d97a4a;
+      --cream: #fdf6ee;
+      --peach: #f5d4b8;
+      --mint: #2f7d63;
+      --blue: #295d84;
+      --line: rgba(26, 26, 26, 0.12);
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+    }
+
+    .deck {
+      width: 100%;
+    }
+
+    .slide {
+      min-height: 100vh;
+      scroll-snap-align: start;
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(26, 26, 26, 0.04) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(26, 26, 26, 0.04) 1px, transparent 1px);
+      background-size: 72px 72px;
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .inner {
+      width: min(1180px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 64px 0 56px;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .eyebrow {
+      color: var(--rust);
+      font-weight: 800;
+      letter-spacing: 0;
+      text-transform: uppercase;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+
+    h1, h2, h3, p {
+      margin: 0;
+    }
+
+    h1 {
+      font-size: clamp(46px, 7vw, 92px);
+      line-height: 0.96;
+      letter-spacing: 0;
+      max-width: 920px;
+    }
+
+    h2 {
+      font-size: clamp(34px, 5vw, 64px);
+      line-height: 1;
+      letter-spacing: 0;
+      max-width: 880px;
+    }
+
+    h3 {
+      font-size: 22px;
+      line-height: 1.15;
+    }
+
+    .lead {
+      font-size: clamp(18px, 2.1vw, 26px);
+      line-height: 1.45;
+      color: rgba(58, 54, 51, 0.82);
+      max-width: 760px;
+      margin-top: 24px;
+    }
+
+    .hero {
+      background:
+        linear-gradient(135deg, rgba(253, 246, 238, 0.96), rgba(245, 212, 184, 0.82)),
+        radial-gradient(circle at 78% 26%, rgba(47, 125, 99, 0.18), transparent 34%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .system-map {
+      background: var(--ink);
+      color: var(--cream);
+      border-radius: 8px;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(26, 26, 26, 0.22);
+    }
+
+    .node {
+      border: 1px solid rgba(253, 246, 238, 0.18);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 12px;
+      background: rgba(253, 246, 238, 0.05);
+    }
+
+    .node strong {
+      display: block;
+      color: var(--peach);
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .node span {
+      color: rgba(253, 246, 238, 0.72);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .tag {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.7);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+      margin-top: 34px;
+    }
+
+    .cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 24px;
+      box-shadow: 0 16px 36px rgba(26, 26, 26, 0.07);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+    }
+
+    .card p, .card li {
+      color: rgba(58, 54, 51, 0.82);
+      line-height: 1.5;
+      font-size: 16px;
+    }
+
+    .accent {
+      color: var(--rust);
+    }
+
+    .dark {
+      background: var(--ink);
+      color: var(--cream);
+    }
+
+    .dark::before {
+      background:
+        linear-gradient(90deg, rgba(253, 246, 238, 0.05) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(253, 246, 238, 0.05) 1px, transparent 1px);
+      background-size: 72px 72px;
+    }
+
+    .dark .lead, .dark .card p, .dark .card li {
+      color: rgba(253, 246, 238, 0.74);
+    }
+
+    .dark .card {
+      background: rgba(253, 246, 238, 0.06);
+      border-color: rgba(253, 246, 238, 0.14);
+      box-shadow: none;
+    }
+
+    .metric-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 34px;
+    }
+
+    .metric {
+      padding: 22px;
+      border-radius: 8px;
+      background: var(--white);
+      border-left: 5px solid var(--rust);
+      box-shadow: 0 14px 32px rgba(26, 26, 26, 0.08);
+    }
+
+    .metric strong {
+      font-size: 26px;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .metric span {
+      color: rgba(58, 54, 51, 0.72);
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 34px;
+    }
+
+    .step {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      min-height: 150px;
+      position: relative;
+    }
+
+    .step b {
+      color: var(--rust);
+      font-size: 13px;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .step p {
+      color: rgba(58, 54, 51, 0.82);
+      line-height: 1.45;
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 30px;
+      background: rgba(255, 255, 255, 0.86);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 16px 36px rgba(26, 26, 26, 0.07);
+    }
+
+    .table th {
+      background: var(--rust);
+      color: var(--white);
+      text-align: left;
+      padding: 14px 16px;
+      font-size: 14px;
+    }
+
+    .table td {
+      border-bottom: 1px solid var(--line);
+      padding: 14px 16px;
+      color: rgba(58, 54, 51, 0.86);
+      line-height: 1.45;
+      vertical-align: top;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 34px;
+      align-items: start;
+      margin-top: 34px;
+    }
+
+    ul {
+      margin: 14px 0 0;
+      padding-left: 20px;
+    }
+
+    li + li {
+      margin-top: 9px;
+    }
+
+    .presenter {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 10;
+      background: var(--ink);
+      color: var(--cream);
+      border: 1px solid rgba(253, 246, 238, 0.18);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 13px;
+      box-shadow: 0 12px 30px rgba(26, 26, 26, 0.25);
+    }
+
+    .code-chip {
+      font-family: Consolas, "Liberation Mono", monospace;
+      background: rgba(26, 26, 26, 0.08);
+      padding: 3px 7px;
+      border-radius: 6px;
+      font-size: 0.92em;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .cols-2, .cols-3, .metric-row, .flow, .split {
+        grid-template-columns: 1fr;
+      }
+
+      .inner {
+        width: min(100% - 28px, 1180px);
+        padding: 42px 0;
+      }
+
+      .slide {
+        min-height: auto;
+      }
+
+      .presenter {
+        display: none;
+      }
+    }
+
+    @media print {
+      html {
+        scroll-snap-type: none;
+      }
+
+      .slide {
+        min-height: 100vh;
+        page-break-after: always;
+      }
+
+      .presenter {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="presenter">Use PgDn / scroll to present</div>
+  <main class="deck">
+    <section class="slide hero">
+      <div class="inner hero-grid">
+        <div>
+          <div class="eyebrow">StockHub Ltd - Kigali, Rwanda</div>
+          <h1>StockHub SMS: from paper stock books to live inventory control.</h1>
+          <p class="lead">A full-stack stock management system that records products, warehouses, stock movements, dashboards, and printable reports with protected access and automatic quantity updates.</p>
+          <div class="tag-row">
+            <span class="tag">React + Vite</span>
+            <span class="tag">Express REST API</span>
+            <span class="tag">MongoDB + Mongoose</span>
+            <span class="tag">JWT Security</span>
+          </div>
+        </div>
+        <div class="system-map">
+          <div class="node"><strong>Problem</strong><span>Manual stock ledgers are slow, hard to search, easy to damage, and risky for stock accuracy.</span></div>
+          <div class="node"><strong>Solution</strong><span>A centralized web application with real-time product, warehouse, transaction, and report workflows.</span></div>
+          <div class="node"><strong>Presentation promise</strong><span>I will show the business need, architecture, logic, security, database design, and live user workflow clearly enough that the code becomes supporting evidence, not the main story.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="inner">
+        <div class="eyebrow">01 - Business Case</div>
+        <h2>The project solves a practical inventory visibility problem.</h2>
+        <p class="lead">StockHub Ltd needs faster, more accurate control over stock availability, warehouse records, and movement history.</p>
+        <div class="grid cols-3">
+          <div class="card"><h3>Manual pain</h3><p>Paper records cause slow retrieval, calculation errors, repeated writing, missing files, and poor real-time visibility.</p></div>
+          <div class="card"><h3>Operational risk</h3><p>Without automated stock validation, the business can oversell, understock, overstock, or make decisions using outdated records.</p></div>
+          <div class="card"><h3>Digital outcome</h3><p>The system centralizes records, protects access, updates quantities automatically, and produces reports instantly.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide dark">
+      <div class="inner">
+        <div class="eyebrow">02 - System Overview</div>
+        <h2>One workflow, five connected modules.</h2>
+        <p class="lead">The system is designed around the store manager's daily rhythm: sign in, add stock records, move stock, monitor status, and report.</p>
+        <div class="flow">
+          <div class="step"><b>1. Authenticate</b><p>Register, login, load profile, and protect private pages using token-aware state.</p></div>
+          <div class="step"><b>2. Products</b><p>Create and search products by code, name, category, supplier, price, and quantity.</p></div>
+          <div class="step"><b>3. Warehouses</b><p>Maintain warehouse codes, names, and locations for traceable storage.</p></div>
+          <div class="step"><b>4. Transactions</b><p>Record stock-in and stock-out movements that automatically adjust inventory.</p></div>
+          <div class="step"><b>5. Reports</b><p>Generate inventory and movement reports with totals, dates, and print support.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="inner">
+        <div class="eyebrow">03 - Technology Stack</div>
+        <h2>Chosen for speed, clarity, and maintainability.</h2>
+        <table class="table">
+          <thead><tr><th>Layer</th><th>Technology</th><th>Why it fits this project</th></tr></thead>
+          <tbody>
+            <tr><td>Frontend</td><td>React 18, Vite, Tailwind CSS</td><td>Fast UI development, component reuse, responsive design, and quick local builds.</td></tr>
+            <tr><td>Routing and API</td><td>React Router DOM, Axios</td><td>Clean page navigation and centralized HTTP requests with token injection.</td></tr>
+            <tr><td>Backend</td><td>Node.js, Express.js</td><td>RESTful routes, middleware, JSON handling, and clear controller separation.</td></tr>
+            <tr><td>Database</td><td>MongoDB, Mongoose</td><td>Flexible document storage with schema validation, unique fields, refs, and aggregation.</td></tr>
+            <tr><td>Security</td><td>JWT, bcryptjs, express-validator</td><td>Token authentication, hashed passwords/security answers, and server-side input validation.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="inner">
+        <div class="eyebrow">04 - Architecture</div>
+        <h2>The project uses clean full-stack separation.</h2>
+        <div class="split">
+          <div class="card">
+            <h3>Client side</h3>
+            <ul>
+              <li>Pages: landing, login, register, dashboard, products, warehouses, transactions, reports.</li>
+              <li>Reusable UI: navbar, footer, modals, pagination, stat cards.</li>
+              <li>API layer: one Axios client plus feature-specific API files.</li>
+              <li>Auth context: stores user state, validates profile, handles logout.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Server side</h3>
+            <ul>
+              <li>REST endpoints are organized by domain: auth, products, warehouses, transactions, dashboard, reports.</li>
+              <li>Controllers hold business logic, models define data rules, middleware handles auth, validation, and errors.</li>
+              <li>MongoDB connection starts before the server listens, avoiding an API that runs without data access.</li>
+              <li>Protected routes require <span class="code-chip">Authorization: Bearer token</span>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide dark">
+      <div class="inner">
+        <div class="eyebrow">05 - Database Design</div>
+        <h2>Four core collections model the real business objects.</h2>
+        <div class="grid cols-2">
+          <div class="card"><h3>User</h3><p>Stores login identity, hashed password, hashed security answer, phone, role, and timestamps.</p></div>
+          <div class="card"><h3>Product</h3><p>Uses unique product code, product name, category, stock quantity, unit price, supplier, and received date.</p></div>
+          <div class="card"><h3>Warehouse</h3><p>Uses unique warehouse code, warehouse name, and physical location for storage traceability.</p></div>
+          <div class="card"><h3>StockTransaction</h3><p>Records movement date, quantity, type, product code, warehouse code, and the user who recorded it.</p></div>
+        </div>
+        <p class="lead">The relationship is simple and assessable: one user records many transactions; one product appears in many transactions; one warehouse appears in many transactions.</p>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="inner">
+        <div class="eyebrow">06 - Core Logic</div>
+        <h2>The most important logic is stock movement integrity.</h2>
+        <div class="flow">
+          <div class="step"><b>Validate input</b><p>Transaction type must be STOCK_IN or STOCK_OUT, quantity must be at least 1, product and warehouse codes are required.</p></div>
+          <div class="step"><b>Find product</b><p>The API verifies that the product exists before creating the transaction.</p></div>
+          <div class="step"><b>Block overselling</b><p>For STOCK_OUT, requested quantity cannot exceed available quantity.</p></div>
+          <div class="step"><b>Create audit record</b><p>The movement is saved with product, warehouse, quantity, date, type, and user ID.</p></div>
+          <div class="step"><b>Adjust stock</b><p>Product quantity is incremented or decremented automatically using MongoDB updates.</p></div>
+        </div>
+        <p class="lead">This protects the business rule: stock can move, but stock cannot become negative through a normal stock-out transaction.</p>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="inner">
+        <div class="eyebrow">07 - Security</div>
+        <h2>Security is handled at authentication, data, and route levels.</h2>
+        <div class="grid cols-3">
+          <div class="card"><h3>Authentication</h3><p>JWT tokens are issued after login/register and sent on protected requests through the Axios interceptor.</p></div>
+          <div class="card"><h3>Password safety</h3><p>Passwords and security answers are hashed with bcrypt before saving, and excluded from normal query results.</p></div>
+          <div class="card"><h3>Protected API</h3><p>Products, warehouses, transactions, dashboard, and reports require a valid token before access.</p></div>
+          <div class="card"><h3>Validation</h3><p>express-validator checks email, phone, quantity, price, dates, product fields, warehouse fields, and transaction fields.</p></div>
+          <div class="card"><h3>Session behavior</h3><p>Expired or invalid tokens clear local session data and redirect the user back to login.</p></div>
+          <div class="card"><h3>Reset control</h3><p>Password reset uses security question verification and a short-lived reset token with a password-reset purpose.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide dark">
+      <div class="inner">
+        <div class="eyebrow">08 - Dashboard And Reports</div>
+        <h2>The system turns raw records into decisions.</h2>
+        <div class="metric-row">
+          <div class="metric"><strong>Total products</strong><span>Immediate count of product records.</span></div>
+          <div class="metric"><strong>Stock value</strong><span>Calculated from quantity multiplied by unit price.</span></div>
+          <div class="metric"><strong>Low stock</strong><span>Flags products at or below the low-stock threshold.</span></div>
+          <div class="metric"><strong>Movement history</strong><span>Shows recent stock-in and stock-out activity.</span></div>
+        </div>
+        <div class="split">
+          <div class="card"><h3>Inventory report</h3><p>Lists product code, name, category, quantity, price, total value, supplier, and received date with summary totals.</p></div>
+          <div class="card"><h3>Stock movement report</h3><p>Filters movements by date range and summarizes total transactions, stock-in quantity, and stock-out quantity.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="inner">
+        <div class="eyebrow">09 - Demo Route</div>
+        <h2>A smart demo avoids wandering and proves the system quickly.</h2>
+        <table class="table">
+          <thead><tr><th>Minute</th><th>Show</th><th>What to say</th></tr></thead>
+          <tbody>
+            <tr><td>0-1</td><td>Landing and login</td><td>"The system starts with public pages, then protects all operational pages after login."</td></tr>
+            <tr><td>1-3</td><td>Dashboard</td><td>"This is the manager's control room: products, warehouses, stock value, low stock, and recent movements."</td></tr>
+            <tr><td>3-5</td><td>Product and warehouse records</td><td>"These are the master records. Unique codes prevent confusion during transactions."</td></tr>
+            <tr><td>5-7</td><td>Stock transaction</td><td>"A transaction is not just text; it changes stock quantity and leaves a traceable movement record."</td></tr>
+            <tr><td>7-9</td><td>Reports</td><td>"The manager can generate printable reports without manual calculation."</td></tr>
+            <tr><td>9-10</td><td>Security summary</td><td>"Passwords are hashed, private routes require JWTs, and server validation protects business rules."</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="inner">
+        <div class="eyebrow">10 - What Makes It Strong</div>
+        <h2>This project is more than forms and tables.</h2>
+        <div class="grid cols-2">
+          <div class="card"><h3>Business-specific validation</h3><p>Rwanda phone number validation, unique product/warehouse codes, non-negative stock, positive movement quantity, and stock-out limits.</p></div>
+          <div class="card"><h3>Auditability</h3><p>Transactions capture who recorded a movement, when it happened, where it happened, and which product it affected.</p></div>
+          <div class="card"><h3>Useful reporting</h3><p>The system calculates value and movement summaries from live data, making it useful for decisions and assessment.</p></div>
+          <div class="card"><h3>Maintainable structure</h3><p>The frontend and backend are separated, and the backend follows models, controllers, routes, middleware, and config.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide dark">
+      <div class="inner">
+        <div class="eyebrow">11 - Assessor Questions</div>
+        <h2>Expected questions with confident answers.</h2>
+        <div class="grid cols-2">
+          <div class="card"><h3>Why MongoDB?</h3><p>It is flexible for product, warehouse, and transaction documents, while Mongoose still gives schema validation, unique constraints, refs, timestamps, and aggregations.</p></div>
+          <div class="card"><h3>How do you prevent stock-out errors?</h3><p>Before saving a STOCK_OUT transaction, the API checks the current product quantity and rejects the request if the requested quantity is higher.</p></div>
+          <div class="card"><h3>Where is authentication enforced?</h3><p>Frontend protected routes hide pages from unauthenticated users, and backend protect middleware verifies JWTs before returning private data.</p></div>
+          <div class="card"><h3>What happens if a transaction is deleted?</h3><p>The system reverses the stock effect before deleting the transaction, so the product quantity stays consistent.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="inner">
+        <div class="eyebrow">12 - Honest Limitations And Next Steps</div>
+        <h2>A wise system owner knows what comes next.</h2>
+        <div class="grid cols-3">
+          <div class="card"><h3>Current limitation</h3><p>Role authorization exists as middleware, but most routes currently use authentication only. Next step: restrict sensitive actions to admins/managers explicitly.</p></div>
+          <div class="card"><h3>Data integrity upgrade</h3><p>For high-concurrency deployment, transaction creation and stock updates should use MongoDB sessions to make both operations atomic.</p></div>
+          <div class="card"><h3>Production hardening</h3><p>Add rate limiting, stricter CORS origins, HTTPS deployment, automated backups, test coverage, and audit exports.</p></div>
+        </div>
+        <p class="lead">This answer shows maturity: the current project solves the core assessment requirements, and the improvement path is realistic.</p>
+      </div>
+    </section>
+
+    <section class="slide hero">
+      <div class="inner">
+        <div class="eyebrow">Closing</div>
+        <h2>StockHub SMS replaces uncertainty with traceable stock intelligence.</h2>
+        <p class="lead">It gives the store manager a secure, responsive, and practical tool to manage inventory records, enforce stock movement rules, and generate reliable reports from one system.</p>
+        <div class="tag-row">
+          <span class="tag">Problem solved</span>
+          <span class="tag">Logic demonstrated</span>
+          <span class="tag">Security explained</span>
+          <span class="tag">Future ready</span>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
